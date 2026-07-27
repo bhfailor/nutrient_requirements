@@ -1,0 +1,11 @@
+<main class="page">
+  <% if flash.now[:alert].present? %>
+    <p class="alert"><%= flash.now[:alert] %></p>
+  <% end %>
+
+  <%= tag.div id: "requirements-app",
+    data: {
+      endpoint: requirements_path(format: :json),
+      initial_form: @input.to_json
+    } %>
+</main>

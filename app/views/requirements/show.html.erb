@@ -1,0 +1,45 @@
+<main class="page">
+  <section class="results-panel">
+    <div class="results-header">
+      <div>
+        <h1>Daily requirements</h1>
+        <p>
+          <%= @result.sex.titleize %>, age <%= @result.age %>
+          (<%= @result.age_range %>)
+        </p>
+      </div>
+
+      <%= link_to "Start over", new_requirement_path, class: "secondary-action" %>
+    </div>
+
+    <dl class="input-summary">
+      <div>
+        <dt>Height</dt>
+        <dd><%= @result.height.presence || "Not provided" %></dd>
+      </div>
+      <div>
+        <dt>Weight</dt>
+        <dd><%= @result.weight.presence || "Not provided" %></dd>
+      </div>
+    </dl>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          <th>Amount</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @result.requirements.each do |requirement| %>
+          <tr>
+            <td><%= requirement.name %></td>
+            <td><%= number_with_delimiter(requirement.amount) %> <%= requirement.unit %></td>
+            <td><%= requirement.reference %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+</main>
